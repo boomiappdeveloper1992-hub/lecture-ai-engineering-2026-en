@@ -71,3 +71,21 @@ variable "log_retention_days" {
   type        = number
   default     = 7
 }
+
+# ---------- Lecture 07 Advanced 2: Blue/Green with the live alias ----------
+variable "stable_version" {
+  description = "Primary version (Blue) for the live alias. A null value uses the latest version."
+  type        = string
+  default     = null
+}
+
+variable "canary_weight" {
+  description = "Fraction routed to the latest version (Green), from 0 inclusive to 1 exclusive."
+  type        = number
+  default     = 0
+
+  validation {
+    condition     = var.canary_weight >= 0 && var.canary_weight < 1
+    error_message = "canary_weight must be greater than or equal to 0 and less than 1."
+  }
+}
